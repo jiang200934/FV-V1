@@ -1,0 +1,59 @@
+﻿================================================================================
+                  FV清理工具箱 · 可尝试的接口与端口参考
+================================================================================
+
+一、可尝试的外部接口（本工具已使用 / 可自行替换）
+  接口              地址                                    协议/端口    用途
+  ipwho.is          https://ipwho.is/                       HTTPS/443    IP 定位（主）
+  ip-api.com        http://ip-api.com/json/                 HTTP/80      IP 定位（备用1）
+  myip.ipip.net     http://myip.ipip.net                    HTTP/80      IP 归属（备用2）
+  wttr.in           https://wttr.in/?format=j1&lang=zh-cn   HTTPS/443    实时天气 JSON（主）
+  wttr.in (HTTP)    http://wttr.in/?format=j1               HTTP/80      天气（备用）
+  中国天气网        https://www.weather.com.cn/             HTTPS/443    天气参考网页
+  Windows 更新      https://update.microsoft.com/           HTTPS/443    系统/驱动更新服务
+  百度              https://www.baidu.com/                  HTTPS/443    外网连通性基准（主）
+  百度 (HTTP)       http://www.baidu.com/                   HTTP/80      外网连通性基准（备）
+  微软官网          https://www.microsoft.com/              HTTPS/443    外网参考
+  自定义端点        在 config.json 的 CustomEndpoints 中按 "主机:端口|说明" 添加
+
+二、可尝试的公共 DNS（TCP/UDP 53）
+  223.5.5.5          阿里公共 DNS
+  119.29.29.29       腾讯 DNSPod 公共 DNS
+  114.114.114.114    114 DNS
+  8.8.8.8            Google Public DNS
+  1.1.1.1            Cloudflare DNS
+  测试示例：nslookup www.baidu.com 223.5.5.5
+
+三、本机常见端口（工具「接口端口」会列出实际监听情况与风险提示）
+  端口        协议     说明
+  135          TCP      RPC 端点映射（Windows 基础服务）
+  139 / 445    TCP      NetBIOS / SMB 文件共享（对外网暴露风险高）
+  3389         TCP      远程桌面（如非必要建议关闭或限制来源）
+  5040 / 7680  TCP      传递优化（Windows 更新 P2P 缓存）
+  5357 / 5358  TCP      WSD 网络发现与打印服务
+  1900         UDP      SSDP / UPnP 发现
+  5353         UDP      mDNS
+  5900         TCP      VNC 远程控制（如出现请确认来源）
+  5985 / 5986  TCP      WinRM 远程管理
+  53           UDP/TCP  DNS 客户端
+  67 / 68      UDP      DHCP 客户端
+  80 / 443     TCP      HTTP / HTTPS 客户端常用端口
+  22           TCP      SSH（如本机运行相关服务）
+  21 / 23      TCP      FTP / Telnet（明文协议，不建议启用）
+
+四、常用排查命令
+  netstat -ano                         查看本机端口监听与连接
+  Get-NetTCPConnection -State Listen    PowerShell 查看监听端口
+  ipconfig /all                        查看 IP、网关、DNS
+  ipconfig /flushdns                   刷新 DNS 缓存
+  ping www.baidu.com                   测试基础连通性
+  Test-NetConnection www.baidu.com -Port 443    PowerShell 测试端口
+  netsh advfirewall show allprofiles   查看防火墙状态
+  netsh wlan show interfaces           查看无线网卡状态
+  ms-settings:network-mobilehotspot    打开 Windows 移动热点设置
+
+五、提醒
+  1. 以上外部接口均为公开免费服务，请勿高频请求；若需商用请自行确认接口条款。
+  2. 不要随意把 135/139/445/3389/5900 等端口映射到公网。
+  3. 使用公共 Wi-Fi 时，本工具的连通性测试仅做 TCP 连接判断，不发送任何个人文件。
+================================================================================

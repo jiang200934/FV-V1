@@ -1,0 +1,14 @@
+﻿{
+  "MemoryWarnPercent": 85,
+  "DiskWarnPercent": 75,
+  "DiskCriticalPercent": 90,
+  "StartupWarnCount": 20,
+  "EndpointTimeoutMs": 2500,
+  "WeatherTimeoutSec": 8,
+  "DefenderScanTimeoutSec": 180,
+  "EnableDefenderScan": true,
+  "EnableUdiskDeepClean": true,
+  "CustomEndpoints": [
+    "www.qq.com:443|腾讯主站（自定义端点示例，可自行增删）"
+  ]
+}
